@@ -409,5 +409,3 @@ locally; TopicGPT runs on Ollama's cloud.
 - [ ] Running the experiment (selection, multi-seed refit, comparison)
 - [ ] Analysis and qualitative inspection
 - [ ] Construction and evaluation of the hybrid methodology (DSR)
-#   r e s e a r c h _ d e s i g n  
- 
