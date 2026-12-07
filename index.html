@@ -22,6 +22,7 @@
  --reseau:rgba(11,18,32,.12);--bow:#3b4cc0;--emb:#1f7a52;--pro:#b4532a;--ev:#6b46c1;color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-padding-top:120px;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 15px/1.65 var(--sans);font-variant-numeric:tabular-nums}
 ::selection{background:var(--accent);color:var(--ground)}
 :focus-visible{outline:1px solid var(--accent);outline-offset:3px}
@@ -126,8 +127,32 @@ footer{border-top:1px solid var(--border);padding:22px 32px;font:400 12px var(--
 @media (max-width:900px){
  .linha{padding:10px 16px;gap:12px} main{padding:0 16px 64px}
  nav{justify-content:flex-start}
- .matriz{grid-template-columns:1fr 1fr}.matriz .canto{display:none}
  .chapa{margin-left:calc(50% - 50vw + 8px);width:calc(100vw - 16px)}}
+@media (max-width:640px){
+ body{font-size:15.5px}
+ .linha{min-height:56px}
+ .abertura{padding:32px 0 28px}
+ .matriz{grid-template-columns:minmax(0,1.25fr) repeat(4,minmax(0,1fr))}
+ .matriz>div{padding:8px 6px 7px}
+ .matriz .canto{font-size:0;padding:0}
+ .mh b{font-size:.7rem;letter-spacing:-.01em;line-height:1.3}
+ .mh span{display:none}
+ .mc b{font-size:.84rem;line-height:1.3}
+ .mc span{font-size:10px;margin-top:2px}
+ h2{margin-top:52px;padding-top:18px;font-size:1.3rem;gap:12px;line-height:1.25}
+ h3{margin-top:28px}
+ th,td{padding:8px 10px}
+ td{min-width:9ch}
+ pre{padding:14px;margin-left:-16px;margin-right:-16px;border-left:0;border-right:0}
+ .metricas article{padding:16px 14px 10px}
+ .metricas .katex-display{margin-left:-4px;margin-right:-4px}
+ .barra{top:8px;right:8px}
+ footer{padding:20px 16px}}
+@media (pointer:coarse){
+ .barra>*{padding:9px 13px;font-size:.8rem}
+ .barra output{display:flex;align-items:center}
+ .chapa{cursor:default;touch-action:pan-y}
+ .chapa.livre{touch-action:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -780,31 +805,54 @@ bt.onclick=()=>{aplicaTema(raiz.dataset.theme==='light'?'dark':'light');document
 
 document.querySelectorAll('[data-chapa]').forEach(ch=>{
   const palco=ch.querySelector('.palco'), out=ch.querySelector('output');
-  let s=1,x=0,y=0,fitS=1;
+  let s=1,x=0,y=0,fitS=1,leg=1;
   const img=()=>[...palco.querySelectorAll('img')].find(i=>getComputedStyle(i).display!=='none');
-  const aplica=()=>{palco.style.transform=`translate(${x}px,${y}px) scale(${s})`;out.textContent=(s/fitS).toFixed(1)+'×'};
-  const fit=()=>{const i=img();if(!i||!i.naturalWidth)return;const m=16,t=56,W=ch.clientWidth;
-    if(!document.fullscreenElement)ch.style.height=Math.round(Math.min(i.naturalHeight*1.5,(W-2*m)*i.naturalHeight/i.naturalWidth)+t+m)+'px';
+  // On touch screens, one finger scrolls the page until the diagram is zoomed past its starting view
+  const aplica=()=>{palco.style.transform=`translate(${x}px,${y}px) scale(${s})`;out.textContent=(s/fitS).toFixed(1)+'×';
+    ch.classList.toggle('livre',s>leg*1.02)};
+  // Phones: a whole-diagram fit would be too small to read, so start at a readable scale
+  // anchored to the left and let the reader pan sideways; "Fit" still shows the whole diagram
+  const LEGIVEL=.72;
+  const fit=(todo)=>{const i=img();if(!i||!i.naturalWidth)return;const m=16,t=56,W=ch.clientWidth,nw=i.naturalWidth,nh=i.naturalHeight,fs=document.fullscreenElement;
+    const estreito=!fs&&(W-2*m)/nw<LEGIVEL*.6;
+    if(!fs)ch.style.height=Math.round(estreito
+      ?Math.min(nh*LEGIVEL,innerHeight*.72-t-m)+t+m
+      :Math.min(nh*1.5,(W-2*m)*nh/nw)+t+m)+'px';
     const H=ch.clientHeight-t-m;
-    fitS=Math.min((W-2*m)/i.naturalWidth,H/i.naturalHeight,document.fullscreenElement?9:1.5);s=fitS;
-    x=(W-i.naturalWidth*s)/2;y=t+(H-i.naturalHeight*s)/2;aplica()};
+    fitS=Math.min((W-2*m)/nw,H/nh,fs?9:1.5);
+    if(estreito&&todo!==true){s=Math.min(LEGIVEL,H/nh);x=m;leg=s}
+    else{s=fitS;x=(W-nw*s)/2;leg=estreito?Math.min(LEGIVEL,H/nh):s}
+    y=t+(H-nh*s)/2;aplica()};
   ch._fit=fit;
-  const zoom=(f,cx=ch.clientWidth/2,cy=ch.clientHeight/2)=>{const n=Math.min(Math.max(s*f,fitS*.5),fitS*8);
+  const zoom=(f,cx=ch.clientWidth/2,cy=ch.clientHeight/2)=>{const n=Math.min(Math.max(s*f,fitS*.5),Math.max(fitS*8,2));
     x=cx-(cx-x)*n/s;y=cy-(cy-y)*n/s;s=n;aplica()};
   palco.querySelectorAll('img').forEach(i=>i.complete?0:i.addEventListener('load',()=>{fit();ch.classList.add('pronta')}));
   requestAnimationFrame(()=>{fit();ch.classList.add('pronta')});
-  addEventListener('resize',fit);
+  // Mobile browsers fire resize when the address bar hides on scroll: refit only when the width changes
+  let largura=ch.clientWidth;
+  addEventListener('resize',()=>{if(ch.clientWidth!==largura){largura=ch.clientWidth;fit()}});
   ch.addEventListener('fullscreenchange',()=>setTimeout(fit,50));
   ch.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>zoom(+b.dataset.z));
-  ch.querySelector('[data-fit]').onclick=fit;
-  ch.querySelector('[data-full]').onclick=()=>document.fullscreenElement?document.exitFullscreen():ch.requestFullscreen();
+  ch.querySelector('[data-fit]').onclick=()=>fit(true);
+  const cheia=ch.querySelector('[data-full]');
+  if(!ch.requestFullscreen)cheia.remove();
+  else cheia.onclick=()=>document.fullscreenElement?document.exitFullscreen():ch.requestFullscreen();
   ch.addEventListener('dblclick',e=>{if(!e.target.closest('.barra'))fit()});
   ch.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey||document.fullscreenElement))return;e.preventDefault();const r=ch.getBoundingClientRect();
     zoom(e.deltaY<0?1.12:1/1.12,e.clientX-r.left,e.clientY-r.top)},{passive:false});
-  let px,py,arr=false;
-  ch.addEventListener('pointerdown',e=>{if(e.target.closest('.barra'))return;arr=true;px=e.clientX;py=e.clientY;ch.setPointerCapture(e.pointerId);ch.classList.add('arrasta')});
-  ch.addEventListener('pointermove',e=>{if(!arr)return;x+=e.clientX-px;y+=e.clientY-py;px=e.clientX;py=e.clientY;aplica()});
-  ch.addEventListener('pointerup',()=>{arr=false;ch.classList.remove('arrasta')});
+  // Pointers: one drags, two pinch-zoom around their midpoint
+  const dedos=new Map();let px,py,d0=0;
+  const meio=()=>{const [a,b]=[...dedos.values()],r=ch.getBoundingClientRect();
+    return{x:(a.x+b.x)/2-r.left,y:(a.y+b.y)/2-r.top,d:Math.hypot(a.x-b.x,a.y-b.y)}};
+  ch.addEventListener('pointerdown',e=>{if(e.target.closest('.barra'))return;dedos.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    ch.setPointerCapture(e.pointerId);ch.classList.add('arrasta');
+    if(dedos.size===2){const p=meio();d0=p.d;px=p.x;py=p.y}else{px=e.clientX;py=e.clientY}});
+  ch.addEventListener('pointermove',e=>{if(!dedos.has(e.pointerId))return;dedos.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(dedos.size>=2){const p=meio();x+=p.x-px;y+=p.y-py;px=p.x;py=p.y;if(d0>0){zoom(p.d/d0,p.x,p.y);d0=p.d}else aplica()}
+    else{x+=e.clientX-px;y+=e.clientY-py;px=e.clientX;py=e.clientY;aplica()}});
+  const solta=e=>{dedos.delete(e.pointerId);d0=0;
+    if(dedos.size===1){const [a]=dedos.values();px=a.x;py=a.y}else if(!dedos.size)ch.classList.remove('arrasta')};
+  ch.addEventListener('pointerup',solta);ch.addEventListener('pointercancel',solta);
 });
 
 const links=[...document.querySelectorAll('nav a')], nv=document.querySelector('nav');
