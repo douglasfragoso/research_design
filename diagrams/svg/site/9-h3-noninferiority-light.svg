@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1980px" height="345px" viewBox="0 0 1980 345" style="background: transparent; color-scheme: light;">
+<defs><style>.flow{stroke-dasharray:6 4;animation:fluxo 1.2s linear infinite}@keyframes fluxo{to{stroke-dashoffset:-20}}@media (prefers-reduced-motion:reduce){.flow{animation:none}}</style><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#465163"/></marker></defs>
+<text x="20" y="28" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#6b46c1">H3 · NON-INFERIORITY (WELCH), ON EACH CORPUS</text>
+<rect x="20" y="122.0" width="210" height="96" fill="#f9fbfd" stroke="#39445a" stroke-width="1.5"/>
+<text x="125.0" y="151.8" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">σ of the best individual</text>
+<text x="125.0" y="170.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">method (NPMI over the</text>
+<text x="125.0" y="188.2" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">10 seeds of H1)</text>
+<rect x="280" y="111.0" width="300" height="118" fill="#f9fbfd" stroke="#6b46c1" stroke-width="1.5"/>
+<text x="430.0" y="142.7" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">Power analysis</text>
+<text x="430.0" y="160.9" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">n = ⌈2(z₀.₉₅ + z₀.₈₀)² σ² / 0.01²⌉</text>
+<text x="430.0" y="179.1" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">n_final = min(max(10, n), 30)</text>
+<text x="430.0" y="197.3" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">declared before the runs</text>
+<rect x="630" y="122.0" width="210" height="96" fill="#f9fbfd" stroke="#1f7a52" stroke-width="1.5"/>
+<text x="735.0" y="151.8" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">Refit the hybrid and</text>
+<text x="735.0" y="170.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">the best method</text>
+<text x="735.0" y="188.2" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">seeds 1 … n_final</text>
+<rect x="890" y="122.0" width="260" height="96" fill="#f9fbfd" stroke="#6b46c1" stroke-width="1.5"/>
+<text x="1020.0" y="151.8" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">d = mean(hybrid) − mean(best)</text>
+<text x="1020.0" y="170.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">Welch standard error</text>
+<text x="1020.0" y="188.2" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">and degrees of freedom ν</text>
+<rect x="1200" y="130.0" width="220" height="80" fill="#f9fbfd" stroke="#6b46c1" stroke-width="1.5"/>
+<text x="1310.0" y="160.9" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">One-sided 95% lower bound</text>
+<text x="1310.0" y="179.1" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">L = d − t₀.₉₅,ν · SE</text>
+<path d="M230,170  L278,170" fill="none" stroke="#465163" stroke-width="1.5" class="flow" marker-end="url(#seta)"/>
+<path d="M580,170  L628,170" fill="none" stroke="#465163" stroke-width="1.5" class="flow" marker-end="url(#seta)"/>
+<path d="M840,170  L888,170" fill="none" stroke="#465163" stroke-width="1.5" class="flow" marker-end="url(#seta)"/>
+<path d="M1150,170  L1198,170" fill="none" stroke="#465163" stroke-width="1.5" class="flow" marker-end="url(#seta)"/>
+<polygon points="1570,95.0 1670.0,170 1570,245.0 1470.0,170" fill="#f9fbfd" stroke="#9a6b00" stroke-width="1.5"/>
+<text x="1570" y="160.9" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">L &gt; −0.01</text>
+<text x="1570" y="179.1" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">on this corpus?</text>
+<path d="M1420,170  L1468.0,170" fill="none" stroke="#465163" stroke-width="1.5" class="flow" marker-end="url(#seta)"/>
+<rect x="1730" y="135" width="230" height="70" fill="#f9fbfd" stroke="#1f7a52" stroke-width="1.5"/>
+<text x="1845.0" y="160.9" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">Not inferior</text>
+<text x="1845.0" y="179.1" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">on this corpus (H3: both)</text>
+<rect x="1730" y="255" width="230" height="70" fill="#f9fbfd" stroke="#b4532a" stroke-width="1.5"/>
+<text x="1845.0" y="280.9" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">H3 not accepted</text>
+<text x="1845.0" y="299.1" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">on the corpus that fails</text>
+<path d="M1670.0,170  L1728,170" fill="none" stroke="#465163" stroke-width="1.5" class="flow" marker-end="url(#seta)"/><rect x="1682.0" y="159" width="36" height="22" fill="#eef1f5"/><text x="1700.0" y="170" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#39445a">yes</text>
+<path d="M1570,245.0 L1570,290.0 L1728,290.0" fill="none" stroke="#465163" stroke-width="1.5" class="flow" marker-end="url(#seta)"/><rect x="1552" y="254.5" width="36" height="22" fill="#eef1f5"/><text x="1570" y="265.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#39445a">no</text>
+</svg>
