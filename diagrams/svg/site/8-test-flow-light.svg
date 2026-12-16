@@ -3,39 +3,39 @@
 <text x="20" y="28" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#6b46c1">HOW THE TESTS RUN · H1 AND H2, ON EACH CORPUS</text>
 <rect x="20" y="200" width="210" height="96" fill="#f9fbfd" stroke="#39445a" stroke-width="1.5"/>
 <text x="125.0" y="229.8" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">Selected LDA, NMF,</text>
-<text x="125.0" y="248.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">BERTopic</text>
+<text x="125.0" y="248.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">and BERTopic</text>
 <text x="125.0" y="266.2" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">(seed 42, selection only)</text>
 <rect x="280" y="192" width="220" height="112" fill="#f9fbfd" stroke="#1f7a52" stroke-width="1.5"/>
-<text x="390.0" y="229.8" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">Refit with seeds 1 to 10</text>
+<text x="390.0" y="229.8" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">Seeds 1 to 10</text>
 <text x="390.0" y="248.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">10 NPMI values</text>
 <text x="390.0" y="266.2" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">per model and corpus</text>
 <path d="M230,248 L278,248" fill="none" stroke="#465163" stroke-width="1.5" class="flow" marker-end="url(#seta)"/>
 <rect x="550" y="60" width="1000" height="400" fill="none" stroke="#39445a" stroke-width="1.2" stroke-dasharray="8 5" rx="6"/>
-<text x="566" y="86" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#39445a">FOR EACH PAIR (A, B), TWO BY TWO: 3 PER CORPUS, 6 IN TOTAL</text>
+<text x="566" y="86" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#39445a">FOR EACH PAIR (A, B) OF THE SIX METHODS: 15 PER CORPUS, 30 IN TOTAL</text>
 <text x="566" y="112" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#6b46c1">MANN-WHITNEY · NON-PARAMETRIC · HOW OFTEN A BEATS B</text>
 <text x="566" y="302" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#6b46c1">WELCH · PARAMETRIC · BY HOW MUCH, ON AVERAGE</text>
 <rect x="580" y="130" width="280" height="96" fill="#f9fbfd" stroke="#6b46c1" stroke-width="1.5"/>
 <text x="720.0" y="159.8" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">Pool and rank</text>
-<text x="720.0" y="178.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">the 20 values (10 of A, 10 of B)</text>
+<text x="720.0" y="178.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">the n_A + n_B values</text>
 <text x="720.0" y="196.2" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">ties take the mean rank</text>
 <rect x="910" y="130" width="280" height="96" fill="#f9fbfd" stroke="#6b46c1" stroke-width="1.5"/>
-<text x="1050.0" y="159.8" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">U_A = R_A − 55</text>
-<text x="1050.0" y="178.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">seed pairs A wins (tie = 0.5)</text>
-<text x="1050.0" y="196.2" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">P(A&gt;B) = U_A / 100</text>
+<text x="1050.0" y="159.8" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">U_A = R_A − n_A(n_A+1)/2</text>
+<text x="1050.0" y="178.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">run pairs A wins (tie = 0.5)</text>
+<text x="1050.0" y="196.2" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">P(A&gt;B) = U_A / (n_A·n_B)</text>
 <rect x="1240" y="130" width="280" height="96" fill="#f9fbfd" stroke="#6b46c1" stroke-width="1.5"/>
 <text x="1380.0" y="159.8" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">Exact two-sided p</text>
-<text x="1380.0" y="178.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">every split of the 20 ranks</text>
+<text x="1380.0" y="178.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">every split of the ranks</text>
 <text x="1380.0" y="196.2" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">equally likely under H0</text>
 <path d="M860,178 L908,178" fill="none" stroke="#465163" stroke-width="1.5" class="flow" marker-end="url(#seta)"/>
 <path d="M1190,178 L1238,178" fill="none" stroke="#465163" stroke-width="1.5" class="flow" marker-end="url(#seta)"/>
 <rect x="580" y="320" width="280" height="114" fill="#f9fbfd" stroke="#6b46c1" stroke-width="1.5"/>
 <text x="720.0" y="349.7" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">Mean and standard deviation</text>
-<text x="720.0" y="367.9" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">of each list of 10</text>
+<text x="720.0" y="367.9" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">of each list</text>
 <text x="720.0" y="386.1" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">how much each model</text>
 <text x="720.0" y="404.3" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">oscillates across seeds</text>
 <rect x="910" y="320" width="280" height="114" fill="#f9fbfd" stroke="#6b46c1" stroke-width="1.5"/>
 <text x="1050.0" y="349.7" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">d = mean(A) − mean(B)</text>
-<text x="1050.0" y="367.9" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">SE = √(s²A/10 + s²B/10)</text>
+<text x="1050.0" y="367.9" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">SE = √(s²A/nA + s²B/nB)</text>
 <text x="1050.0" y="386.1" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">Welch degrees of freedom ν</text>
 <text x="1050.0" y="404.3" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">from the two variances</text>
 <rect x="1240" y="320" width="280" height="114" fill="#f9fbfd" stroke="#6b46c1" stroke-width="1.5"/>
@@ -49,8 +49,8 @@
 <path d="M530,248 L530,377 L578,377" fill="none" stroke="#465163" stroke-width="1.5" class="flow" marker-end="url(#seta)"/>
 <rect x="1600" y="130" width="200" height="96" fill="#f9fbfd" stroke="#9a6b00" stroke-width="1.5"/>
 <text x="1700.0" y="159.8" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">Holm, after</text>
-<text x="1700.0" y="178.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">the 6 pairs</text>
-<text x="1700.0" y="196.2" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">0.05/6, 0.05/5, …, 0.05/1</text>
+<text x="1700.0" y="178.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">the 30 pairs</text>
+<text x="1700.0" y="196.2" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">0.05/30, 0.05/29, …, 0.05/1</text>
 <path d="M1520,178 L1598,178" fill="none" stroke="#465163" stroke-width="1.5" class="flow" marker-end="url(#seta)"/>
 <polygon points="1925,98 2030,178 1925,258 1820,178" fill="#f9fbfd" stroke="#9a6b00" stroke-width="1.5"/>
 <text x="1925" y="159.8" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">P(A&gt;B) ≥ 0.9</text>
@@ -77,12 +77,12 @@
 <path d="M1520,377 L1598,377" fill="none" stroke="#465163" stroke-width="1.5" class="flow" marker-end="url(#seta)"/>
 <path d="M2180,290 L2180,328" fill="none" stroke="#465163" stroke-width="1.5" class="flow" marker-end="url(#seta)"/>
 <rect x="20" y="500" width="210" height="96" fill="#f9fbfd" stroke="#39445a" stroke-width="1.5"/>
-<text x="125.0" y="529.8" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">TopicGPT</text>
-<text x="125.0" y="548.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">1 run per corpus</text>
-<text x="125.0" y="566.2" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">1 NPMI value</text>
+<text x="125.0" y="529.8" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">TopicGPT, CPS, LLMusic</text>
+<text x="125.0" y="548.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">5 runs per corpus</text>
+<text x="125.0" y="566.2" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">5 NPMI values</text>
 <rect x="280" y="500" width="420" height="96" fill="#f9fbfd" stroke="#39445a" stroke-width="1.5"/>
-<text x="490.0" y="529.8" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">Descriptive, no test</text>
-<text x="490.0" y="548.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">where its single value falls within</text>
-<text x="490.0" y="566.2" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">the 10-seed distributions of the other three</text>
+<text x="490.0" y="529.8" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">enter every pair</text>
+<text x="490.0" y="548.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">with n = 5: 10 × 5 = 50 or 5 × 5 = 25 matchups</text>
+<text x="490.0" y="566.2" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">10 × 5 at the 90% boundary: exact p = 0.013</text>
 <path d="M230,548 L278,548" fill="none" stroke="#465163" stroke-width="1.5" class="flow" marker-end="url(#seta)"/>
 </svg>
