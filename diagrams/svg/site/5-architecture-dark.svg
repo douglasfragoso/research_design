@@ -60,7 +60,7 @@
 <path d="M1200,235 L1200,365 L1396.0,365 L1396.0,433" fill="none" stroke="#8b919a" stroke-width="1.5" class="flow" marker-end="url(#seta)"/>
 <rect x="1530" y="315" width="180" height="60" fill="#0a0a0b" stroke="#c3c8cf" stroke-width="1.5" stroke-dasharray="5 4"/>
 <text x="1620.0" y="335.9" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#f5f5f5" font-weight="600">Ollama Cloud</text>
-<text x="1620.0" y="354.1" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#f5f5f5">gpt-oss:120b</text>
+<text x="1620.0" y="354.1" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#f5f5f5">gemma4:31b</text>
 <path d="M1620,375 L1620,505 L895.0,505 L895.0,492" fill="none" stroke="#5b616b" stroke-width="1.5" class="flow" marker-end="url(#seta2)"/>
 <path d="M1620,505 L1062.0,505 L1062.0,492" fill="none" stroke="#5b616b" stroke-width="1.5" class="flow" marker-end="url(#seta2)"/>
 <path d="M1620,505 L1229.0,505 L1229.0,492" fill="none" stroke="#5b616b" stroke-width="1.5" class="flow" marker-end="url(#seta2)"/>

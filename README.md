@@ -20,10 +20,10 @@ decision rules, the pipelines of the methods compared (including the hybrids), t
 
 | | |
 |---|---|
-| **General objective** | Develop a hybrid methodology that combines LLMs with NLP methods, under human supervision, for thematic and content analysis in qualitative social research in Brazilian Portuguese. |
+| **General objective** | Develop a hybrid methodology that combines LLMs with traditional NLP methods, under human supervision, for thematic and content analysis in qualitative social research in Brazilian Portuguese. |
 | **SO1** | Review the comparative topic modeling literature. |
 | **SO2** | Experimentally evaluate BoW, neural, prompt-based and hybrid approaches on short and long text. |
-| **SO3** | Guided by the experiment, design the hybrid methodology, testing where NLP components add value to an LLM pipeline, and evaluate it as a DSR artifact in benchmarks and real case studies. |
+| **SO3** | Guided by the experiment, design the hybrid methodology, testing where traditional NLP components add value to an LLM pipeline, and evaluate it as a DSR artifact in benchmarks and real case studies. |
 | **RQ** | How can the semantic efficiency of LLMs be combined with the methodological rigor of traditional NLP methods while preserving interpretability? |
 | **Q1** | How does the topic coherence of each method vary between long and short text? |
 | **Q2** | What configuration does each method require on each corpus, and at what computational cost? |
@@ -34,13 +34,13 @@ decision rules, the pipelines of the methods compared (including the hybrids), t
 
 ### 1.1 What the literature review showed
 
-The review (SO1) searched SBC OpenLib and Google Scholar for studies published in 2022–2026 that compare topic models on the same corpus. Of 753 results screened, 78 records met the inclusion criteria, which correspond to 72 distinct studies: 61 compare neural with BoW models, and 11 compare a prompt-based method with neural and/or BoW models. The queries, the criteria and the screening data are in a separate link, cited in the paper. The gaps found define the protocol of this page:
+The review (SO1) searched SBC OpenLib and Google Scholar for studies published in 2022–2026 that compare topic models on the same corpus. Of 753 results screened, 78 records met the inclusion criteria, which correspond to 72 distinct studies: 61 compare neural with BoW models, and 11 compare a prompt-based method with neural and/or BoW models. The queries, the criteria and the screening data are in a separate link, cited in the paper. The review will be extended to ACL Anthology and Scopus. The gaps found define the protocol of this page:
 
 | Gap in the 72 studies | How this experiment responds |
 |---|---|
-| the number of keywords used for coherence is declared by 18 | 10 keywords, declared, for every method (§6) |
+| the number of keywords used for coherence is declared by 20 | 10 keywords, declared, for every method (§6) |
 | the rate of documents without a topic is reported by two, while five remove or reassign them before the evaluation | coverage is reported for every method and is an axis of the BERTopic selection (§5, §6) |
-| time is measured by 12, only one of them per stage | time is measured per stage (§6, §9.2) |
+| time is measured by 12, none per stage for all the methods compared | time is measured per stage (§6, §9.2) |
 | of the six studies in Portuguese, five use only short text and one only long text, so none contrasts the two | the same protocol on a short and a long corpus (§3) |
 | only the long-text study in Portuguese compares the three families, without NMF and with its own GPT-4 prompts | LDA, NMF, BERTopic and TopicGPT with its official prompts, translated (§4) |
 | three studies propose a hybrid in which a generative LLM takes part in the modeling, and none contrasts short and long texts or is compared with LDA or NMF | the two with public code, CPS and LLMusic, run on both corpora and enter H1 to H3 (§4.2) |
@@ -96,7 +96,7 @@ Working definition used in this study, in words per document (separated by space
 |---|---|---|---|---|---|---|
 | Family | probabilistic, *bag-of-words* | algebraic, *bag-of-words* | neural, *embeddings* | generative, LLM via *prompts* | published hybrid, clustering then LLM | published hybrid, LLM then clustering |
 | Input | lemmas | lemmas | original text | original text | original text | original text |
-| Implementation | gensim `LdaMulticore` | gensim `Nmf` | `qwen3-embedding:8b` (4,096 d) → UMAP (5 d, cosine distance) → HDBSCAN (Euclidean distance) → `reduce_topics` | official prompts translated into Portuguese, `gpt-oss:120b` or equivalent on Ollama Cloud | public code for clustering and selection, then the TopicGPT pipeline with the same LLM | public code for themes and scores with the same LLM; the condensation step (BERTopic) is implemented from the published configuration |
+| Implementation | gensim `LdaMulticore` | gensim `Nmf` | `qwen3-embedding:8b` (4,096 d) → UMAP (5 d, cosine distance) → HDBSCAN (Euclidean distance) → `reduce_topics` | official prompts translated into Portuguese, `gemma4:31b` or equivalent on Ollama Cloud | public code for clustering and selection, then the TopicGPT pipeline with the same LLM | public code for themes and scores with the same LLM; the condensation step (BERTopic) is implemented from the published configuration |
 | K | input parameter | input parameter | output (clustering and reduction) | output (generation and refinement) | output (generation and refinement) | output (condensation of the themes) |
 | Keywords | top 10 of the topic | top 10 of the topic | top 10 of c-TF-IDF over the lemmas (BM25-style IDF) | top 10 of classic c-TF-IDF over the lemmas | top 10 of classic c-TF-IDF over the lemmas | top 10 of classic c-TF-IDF over the lemmas |
 
@@ -138,7 +138,7 @@ flowchart LR
 
     subgraph RPRO["Prompting branch"]
         direction LR
-        TG["TopicGPT, generation<br/>gpt-oss:120b<br/>1,000 documents"]
+        TG["TopicGPT, generation<br/>gemma4:31b<br/>1,000 documents"]
         RF["Refinement<br/>LLM merges pairs with cosine > 0.5<br/>drops fewer than 10 mentions"]
         ST["Subtopics<br/>(optional)"]
         AT["Assignment of all<br/>documents<br/>+ correction"]
@@ -151,7 +151,7 @@ flowchart LR
         C1["CPS, clustering<br/>TF-IDF → LSA 50d → k-means"]
         C2["Selection<br/>1,000 central and<br/>boundary documents"]
         C3["TopicGPT pipeline<br/>generation, refinement,<br/>assignment, correction"]
-        L1["LLMusic, themes<br/>gpt-oss:120b, random groups,<br/>5 themes, 20 repetitions"]
+        L1["LLMusic, themes<br/>gemma4:31b, random groups,<br/>5 themes, 20 repetitions"]
         L2["Condensation<br/>BERTopic groups the<br/>themes into topics"]
         L3["Assignment<br/>LLM score of 1 to 5 per<br/>document × topic, ≥ 3 = present"]
         KH["Keywords<br/>classic c-TF-IDF<br/>over the lemmas, top 10"]
@@ -208,7 +208,7 @@ The two published hybrids join the experiment and enter H1, H2 and the reference
 1. The LLM generates topics from a sample of documents.
 2. The LLM refines the topics, merging the redundant ones.
 3. The LLM assigns each document to a topic.
-4. Prompts translated with the original examples; LLM `gpt-oss:120b`, or equivalent, on Ollama Cloud.
+4. Prompts translated with the original examples; LLM `gemma4:31b`, or equivalent, on Ollama Cloud.
 5. Keywords: top 10 of c-TF-IDF over the same lemmas and dictionary as LDA and NMF.
 
 **CPS (Meira et al., 2026)**
@@ -270,7 +270,7 @@ play the role of selection, also valid for the TopicGPT stage of CPS, are:
 - refinement in which the LLM decides whether to merge topic pairs with cosine > 0.5 (up to 5 pairs per call), and which removes those with fewer than 10 mentions (the paper's value for a sample of this size);
 - optional second-level subtopics, to refine broad topics; the metrics use the first level;
 - assignment of every document in the corpus, with a correction step that redoes invalid answers;
-- `gpt-oss` reasoning at the medium level, because it cannot be turned off, with 1,000 tokens per response, raised up to 4,000 when reasoning exhausts the limit.
+- `gemma4:31b` with thinking disabled and up to 1,000 tokens per response.
 
 CPS replaces the random generation sample by its own selection of the same size, and LLMusic uses the same LLM.
 
@@ -287,7 +287,7 @@ same conditions; against other works, only the ranking of the models is comparab
 | **C_v** | the most used coherence measure in the literature, and also the most contested | window of 110 words, larger than any tweet; reported alongside the keywords, complementary, not used in the decision |
 | **Coverage** | fraction of documents with a topic | full for LDA, TopicGPT and CPS; varies for NMF (`minimum_probability`) and BERTopic (*outliers*); for the hybrid of this work, assigned plus ambiguous documents; for LLMusic, which is multilabel, documents with at least one score ≥ 3 |
 | **Stability** | mean Jaccard between the 10 keywords of topics matched across seeds or runs | greedy matching by highest Jaccard; complementary, not used in the decision |
-| **Time** | wall-clock cost per step | preprocessing, *embeddings*, search, final fit and LLM calls |
+| **Time** | wall-clock cost per step and, for the methods that use an LLM, the number of calls and tokens | preprocessing, *embeddings*, search, final fit and LLM calls |
 | **Label-based metrics** | agreement with known labels | NMI, ARI and purity against the Folha sections; on the funk lyrics, F1 and κ per excerpt × topic pair against the majority of the 3 annotators; complementary, not used in the decision |
 | **Assignment precision** | interpretability: whether the documents belong to the topic they were assigned to | a blind LLM reads the original text of a stratified sample of documents with a topic, without those labeled by the LLM, and answers belongs (1), partially (0.5) or does not (0); in the design cycle, the judges of the pipeline use it to choose the NLP variants (§8.2); with H3, a third LLM, not used in the pipeline, measures it for the hybrid and for the reference method (§8.4) |
 | **Leave-one-out agreement** | whether the representation separates the topics as the LLM labeled them | share of LLM-labeled documents closest to the centroid of their own topic, recomputed without them; used only for variant (c) (§8.2) |
@@ -304,7 +304,7 @@ NPMI is computed on the lemmas, the same ones that TF-IDF and LSA use to group t
    - the two-sided **exact** Mann-Whitney test gives p < 0.05 after the **Holm correction** over the 30 p-values.
 
    The samples are **independent**: seed 1 of LDA has no relation to seed 1 of BERTopic, because each number controls the internal randomness of a different algorithm. That is why the test is Mann-Whitney, a non-parametric test that is not paired and assumes no distribution: it ranks the NPMI values of both models and counts, over the n_A × n_B matchups, how many A wins; that count is the U statistic, and U/(n_A·n_B) is P(A > B) itself. Between two models with 10 seeds, at the 90% boundary the exact p is 0.0015, below the strictest Holm threshold (0.05/30 ≈ 0.0017), so the test confirms the criterion. Between a model with 10 seeds and a prompt-based method with 5 runs, the boundary gives p = 0.013, so in those pairs Holm can still block a model that wins 90% of the matchups (§7.1). The mean NPMI difference with its 95% interval from the parametric Welch test is reported as the effect size; it is not a second decision test (§7.1).
-4. **TopicGPT, CPS and LLMusic** run five times per corpus and enter the pairs like the other models, with 5 NPMI values instead of 10. Each run requires at least one LLM call per document, and in LLMusic one per document × topic pair, so five is the number of repetitions the cost allows, and the runs are not identical:
+4. **TopicGPT, CPS and LLMusic** run five times per corpus and enter the pairs like the other models, with 5 NPMI values instead of 10. Each run requires at least one LLM call per document, and in LLMusic one per document × topic pair (about 1.4 million calls for the two corpora, with 20 topics and five runs), so five is the number of repetitions the cost allows, and the runs are not identical:
    - the original TopicGPT paper sets temperature and top_p to 0 and still reports “slightly different outputs between two runs with identical settings” (Pham et al., 2024, §5.2 and footnote 5 of §4.4); its Table 1 reports single values, without variance or tests, and a run costs about 100 US dollars per dataset, so the five runs measure that variation;
    - among the 11 prompt-based studies of the review, 1 declares a single run (Pham et al., 2024), 2 repeat it (3 runs in Meira et al., 2026, and 10 in Theocharopoulos et al., 2025), 6 do not say, and in 2 the information could not be located.
 
@@ -549,7 +549,7 @@ flowchart LR
 **Base pipeline**
 
 1. Random sample n1 of the corpus, sized for 95% confidence (formulas below).
-2. The LLM (`gpt-oss:120b`, or equivalent, as in the prompt-based methods) proposes topics and anchor documents from windows of the proposal set, then consolidates them.
+2. The LLM (`gemma4:31b`, or equivalent, as in the prompt-based methods) proposes topics and anchor documents from windows of the proposal set, then consolidates them.
 3. The LLM labels the sample.
 4. The centroid of each topic is the normalized mean of its labeled documents; each document is assigned, ambiguous or residue by cosine, τ and δ, and the documents far from all centroids are grouped as candidate rare topics.
 5. Blind judges from a second LLM, reading the original text, review the topics: they split the broad ones and mark subtopics. Three of them vote by majority, in at most two rounds, with planted controls.
@@ -615,6 +615,12 @@ The adjustments belong to stage 3. The H3 test is not repeated: if the hybrid do
 
 Because the three conditions must hold together, no correction for multiple tests is needed. If a metric does not vary across the runs of either side, $SE = 0$ and $L = d$. When the reference covers every document, as LDA does, the hybrid must leave fewer than 5% of them without a topic. Assignment precision, the measure of interpretability, is measured by a third LLM, not used in the pipeline, for the hybrid and for the reference, and is reported alongside; the topic labels, which NPMI ignores, are assessed by the researchers in the case studies (§8.6).
 
+**What a seed changes.** Each seed draws a new random sample and repeats the whole pipeline: topic proposal, labeling, centroids and blind judges. The variation across seeds therefore includes that of the LLM.
+
+**Margins.** The margins (−0.01 for NPMI, −0.05 for TD and coverage) are an operational choice, fixed before the runs; they are not taken from the literature.
+
+**Power.** In a simulation with equal means and an assumed standard deviation of 0.01 on both sides, the NPMI condition is met on a corpus in about 69% of the cases against a reference with 10 seeds, and in 51% against one with 5 runs; with 0.005, in more than 99% and in 95%. Not meeting the criterion therefore does not show that the hybrid is inferior.
+
 ```mermaid
 flowchart LR
     S1["Best of the six methods<br/>highest mean NPMI on the corpus<br/>(its runs from H1 and H2)"] --> R["Run the hybrid<br/>seeds 1 to 10<br/>no researcher intervention"]
@@ -652,7 +658,7 @@ After H3, the artifact is evaluated in use (H4), in a multiple-case study with a
 - **What the researchers do:** apply the hybrid methodology to their own corpus, approving, correcting or rejecting the topics, with their keywords and documents, at each checkpoint of the interface.
 - **Objective measures:** time spent and the decisions recorded at the checkpoints, logged by the interface and compared with the researchers' usual manual workflow.
 - **Questionnaire:** asks the researchers whether the topics are interpretable, useful and traceable to the decisions behind them.
-- **Analysis:** descriptive, given the few cases. H4 is not supported if no time is saved in relation to the manual workflow or most topics are rejected at the checkpoints.
+- **Analysis:** descriptive, given the few cases. H4 is not supported if most researchers do not rate the topics as useful, no time is saved in relation to the manual workflow or most topics are rejected at the checkpoints.
 - **Ethics:** the study will be submitted to a research ethics committee before the case studies.
 - **Sensitive data:** for sensitive data, such as interviews, the LLM runs locally (Ollama) instead of the cloud service, so the data do not leave the researcher's machine.
 
@@ -672,7 +678,7 @@ flowchart TB
     subgraph EXT["External services"]
         direction LR
         OLL["Local Ollama<br/>qwen3-embedding:8b"]
-        CLD["Ollama Cloud<br/>gpt-oss:120b"]
+        CLD["Ollama Cloud<br/>gemma4:31b"]
     end
 
     subgraph DAD["Stage 1 · Data"]
@@ -778,12 +784,12 @@ locally; the LLM of TopicGPT, CPS, LLMusic and the hybrid of this work runs on O
 | BERTopic | scikit-learn | 1.5.2 | vectorization; pinned to this version because umap-learn 0.5.7 and hdbscan 0.8.40 use a parameter renamed in 1.6 and removed in 1.8 |
 | TopicGPT | `topicgpt_python` | 0.2.7, local fork `0.2.7+ptbr` | generation, refinement, assignment and correction; installed with `--no-deps`, because the package declares `vllm`, which does not install on Windows |
 | TopicGPT | `openai` SDK | 1.109.1 installed | client for Ollama's OpenAI-compatible endpoint |
-| TopicGPT, CPS, LLMusic, hybrid of this work | `gpt-oss:120b`, or equivalent | Ollama Cloud | LLM of the three prompt-based methods and of the hybrid; medium reasoning level in TopicGPT |
+| TopicGPT, CPS, LLMusic, hybrid of this work | `gemma4:31b`, or equivalent | Ollama Cloud | LLM of the three prompt-based methods and of the hybrid; thinking disabled |
 | TopicGPT | sentence-transformers + `paraphrase-multilingual-MiniLM-L12-v2` | 5.3.0 | refinement similarity (cosine > 0.5); replaces the package's `all-MiniLM-L6-v2`, which only covers English |
 | TopicGPT | tiktoken | 0.13.0 | *token* counting |
 | Labeling | Ollama + `gemma2:2b-instruct` | local | labels for NMF, LDA and BERTopic, for reading only |
 | Published hybrids | CPS (Meira et al., 2026) | public repository, no license | notebook for clustering and selection (TF-IDF, LSA 50d, k-means, separation score); the TopicGPT stage is replaced by the Portuguese adaptation, with the same LLM |
-| Published hybrids | LLMusic (Yepez Rojas et al., 2026) | public repository, no license; notebooks only | theme extraction and document × topic scoring; the BERTopic step is not in the repository and is implemented from the published configuration; `gpt-oss:120b` in place of the LLMs of the study |
+| Published hybrids | LLMusic (Yepez Rojas et al., 2026) | public repository, no license; notebooks only | theme extraction and document × topic scoring; the BERTopic step is not in the repository and is implemented from the published configuration; `gemma4:31b` in place of the LLMs of the study |
 | NLP variants | scikit-learn (TF-IDF, LSA, k-means) | 1.5.2, as above | variants (a) to (c), CPS and the k-means control |
 | Artifact | Claude Code skill `topic-modeling-skill` | anonymous link at submission | the hybrid pipeline of §8.2 |
 | Statistics | SciPy | 1.17.1 | exact Mann-Whitney (`method='exact'`), Welch t and its confidence interval (`ttest_ind(equal_var=False)`) |
@@ -802,6 +808,8 @@ locally; the LLM of TopicGPT, CPS, LLMusic and the hybrid of this work runs on O
 | Internal | number of processes and document order change the BoW models | fix and record both in every run |
 | Internal | the LLM of TopicGPT, CPS and LLMusic is not the one of the original studies, and the condensation step of LLMusic is implemented from its published configuration | the three and the hybrid of this work use the same LLM, so the difference among them comes from the pipeline; substitutions declared |
 | Internal | LLMusic was designed for short excerpts and is multilabel, while the other methods assign one topic per document or a dominant one | declared; its coverage counts the documents with at least one score ≥ 3, and its result on long text is read with this caveat |
+| Internal | LDA and NMF are selected by the highest NPMI, and BERTopic by a front that includes it, while TopicGPT, CPS and LLMusic have no search; since NPMI also decides the comparison, this may favor the BoW models, which helps H2 and makes H1 harder to accept | declared; TD, coverage and C_v are reported alongside |
+| Internal | LDA, NMF and BERTopic run locally and the LLM runs in the cloud, so the time of the prompt-based methods also depends on the load of the service | calls and tokens are reported with the time |
 | Internal | the labeled neighbors added to small topics and the judge items were chosen in the Qwen3 geometry, which favors it over variant (c) | declared; the criteria are fixed before the runs |
 | Internal / external | the variants are chosen on the same corpora where H3 is tested | the criterion is fixed before the runs and the chosen configuration goes once to the H3 test |
 | Construct | automatic metrics are not equivalent to human judgment | qualitative inspection and keywords published alongside the metrics |

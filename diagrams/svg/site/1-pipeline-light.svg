@@ -68,7 +68,7 @@
 <path d="M1285,440 L1323,440" fill="none" stroke="#465163" stroke-width="1.5" class="flow" marker-end="url(#seta)"/>
 <rect x="235" y="634" width="180" height="96" fill="#f9fbfd" stroke="#b4532a" stroke-width="1.5"/>
 <text x="325.0" y="663.8" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">TopicGPT, generation</text>
-<text x="325.0" y="682.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">gpt-oss:120b</text>
+<text x="325.0" y="682.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">gemma4:31b</text>
 <text x="325.0" y="700.2" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">1,000 documents</text>
 <rect x="475" y="627" width="220" height="110" fill="#f9fbfd" stroke="#b4532a" stroke-width="1.5"/>
 <text x="585.0" y="654.7" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">Refinement</text>
@@ -101,7 +101,7 @@
 <rect x="775" y="855" width="200" height="100" fill="#f9fbfd" stroke="#a8326e" stroke-width="1.5"/>
 <text x="875.0" y="886.8" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">TopicGPT pipeline</text>
 <text x="875.0" y="905.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">generation, refinement</text>
-<text x="875.0" y="923.2" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">gpt-oss:120b</text>
+<text x="875.0" y="923.2" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">gemma4:31b</text>
 <rect x="1005" y="855" width="190" height="100" fill="#f9fbfd" stroke="#a8326e" stroke-width="1.5"/>
 <text x="1100.0" y="886.8" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">Assignment of all</text>
 <text x="1100.0" y="905.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">documents by the LLM</text>
@@ -110,7 +110,7 @@
 <text x="340.0" y="1012.7" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">LLMusic, themes</text>
 <text x="340.0" y="1030.9" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">5 per random group</text>
 <text x="340.0" y="1049.1" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">20 repetitions</text>
-<text x="340.0" y="1067.3" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">gpt-oss:120b</text>
+<text x="340.0" y="1067.3" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">gemma4:31b</text>
 <rect x="495" y="990" width="230" height="100" fill="#f9fbfd" stroke="#a8326e" stroke-width="1.5"/>
 <text x="610.0" y="1021.8" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220" font-weight="600">Condensation</text>
 <text x="610.0" y="1040.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#0b1220">BERTopic groups the</text>
