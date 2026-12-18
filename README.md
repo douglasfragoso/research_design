@@ -21,15 +21,15 @@ decision rules, the pipelines of the methods compared (including the hybrids), t
 | | |
 |---|---|
 | **General objective** | Develop a hybrid methodology that combines LLMs with traditional NLP methods, under human supervision, for thematic and content analysis in qualitative social research in Brazilian Portuguese. |
-| **SO1** | Review the comparative topic modeling literature. |
-| **SO2** | Experimentally evaluate BoW, neural, prompt-based and hybrid approaches on short and long text. |
-| **SO3** | Guided by the experiment, design the hybrid methodology, testing where traditional NLP components add value to an LLM pipeline, and evaluate it as a DSR artifact in benchmarks and real case studies. |
-| **RQ** | How can the semantic efficiency of LLMs be combined with the methodological rigor of traditional NLP methods while preserving interpretability? |
+| **SO1** | Review studies that compare topic models, and what they report on evaluation, text length and language. |
+| **SO2** | Experimentally evaluate BoW, neural, prompt-based and hybrid approaches on short and long text in Brazilian Portuguese. |
+| **SO3** | Guided by the experiment, design the hybrid methodology, testing where traditional NLP components add value to an LLM pipeline, and evaluate it as a DSR artifact in benchmarks and case studies. |
+| **RQ** | How can the semantic efficiency of LLMs be combined with the rigor of traditional NLP methods? |
 | **Q1** | How does the topic coherence of each method vary between long and short text? |
 | **Q2** | What configuration does each method require on each corpus, and at what computational cost? |
 | **H1** | BERTopic, TopicGPT and the two published hybrids (CPS and LLMusic) have an advantage over the *bag-of-words* models (LDA, NMF) on short text. |
 | **H2** | LDA has an advantage over BERTopic, TopicGPT, CPS and LLMusic on long text. |
-| **H3** | The hybrid of this work, in its best configuration on each corpus, is not inferior in coherence, diversity and coverage to the most coherent of these six methods, with assignment precision as a measure of interpretability. |
+| **H3** | The hybrid of this work, in its best configuration on each corpus, is not inferior in coherence, diversity and coverage to the most coherent of these six methods. |
 | **H4** | Social researchers find the hybrid of this work useful for their own analyses; assessed qualitatively, in the case studies (§8.6). |
 
 ### 1.1 What the literature review showed
@@ -120,7 +120,7 @@ flowchart LR
         PB["BoW preprocessing<br/>lemmatization → stopwords<br/>→ frequency filter"]
         NMF["NMF<br/>K curve →<br/>kappa × min. probability<br/>coverage ≥ 99.9%"]
         LDA["LDA<br/>K curve →<br/>alpha × eta"]
-        SB{"Lexicographic selection<br/>1st highest NPMI<br/>2nd highest TD<br/>3rd lowest K"}
+        SB{"Selection by topic quality<br/>highest NPMI × TD<br/>tie: lowest K"}
         KB["Keywords<br/>top 10 per topic"]
         PB --> NMF & LDA
         NMF & LDA --> SB --> KB
@@ -247,14 +247,12 @@ performance of a realistic selection, the one a user would make on their own cor
 performance on unseen data.
 
 **LDA and NMF**, in the same two stages:
-1. K curve with 20 passes. On Folha, K ∈ {3, 5, 7, 8, 10, 12, 15, 20, 25, 30, 35, 40, 50}; on the tweets, K ∈ {3, 5, 7, 8, 10, 12, 15, 20, 25, 30}. The highest NPMI within the admissible range is chosen.
+1. K curve with 20 passes. On Folha, K ∈ {3, 5, 7, 8, 10, 12, 15, 20, 25, 30, 35, 40, 50}; on the tweets, K ∈ {3, 5, 7, 8, 10, 12, 15, 20, 25, 30}. The highest NPMI × TD within the admissible range is chosen.
 2. With that K fixed, a grid of 15 combinations with 10 passes:
    - LDA: `alpha` ∈ {symmetric, asymmetric, 0.01, 0.1, 0.5} × `eta` ∈ {default, 0.01, 0.1}
    - NMF: `kappa` ∈ {0.5, 1, 2, 3, 4} × `minimum_probability` ∈ {0, 0.01, 0.05}; combinations with coverage below 99.9% are discarded first, because leaving documents without a topic improves the metrics by discarding them
 
-In both stages the rule is lexicographic: highest NPMI; on a tie, highest TD and then lowest K. A
-Pareto front between NPMI and TD would tend to pick the lowest K in the range, because diversity
-tends to fall as K grows. The final model is trained with the chosen combination and 20 passes.
+In both stages the rule is the topic quality of Dieng et al. (2020), NPMI × TD: the highest product wins and, on a tie, the lowest K. NPMI alone ignores redundant topics, and a Pareto front between NPMI and TD would need another rule to pick one point, since choosing by TD favors the lowest K, because diversity tends to fall as K grows. In relative terms, the product weighs both metrics equally. Candidates with NPMI ≤ 0 are ranked by NPMI alone, because the product changes sign. The final model is trained with the chosen combination and 20 passes.
 
 **BERTopic**, in three steps:
 1. **Structural grid** of 336 configurations per corpus: `n_neighbors` ∈ {10, 15, 20} × `min_cluster_size` ∈ {8, 25, 30, 40} × `min_samples` ∈ {5, 15} × EOM or *leaf* × `reduce_topics` target ∈ {10, 15, 20, 25, 30, 35, 40}.
@@ -289,7 +287,7 @@ same conditions; against other works, only the ranking of the models is comparab
 | **Stability** | mean Jaccard between the 10 keywords of topics matched across seeds or runs | greedy matching by highest Jaccard; complementary, not used in the decision |
 | **Time** | wall-clock cost per step and, for the methods that use an LLM, the number of calls and tokens | preprocessing, *embeddings*, search, final fit and LLM calls |
 | **Label-based metrics** | agreement with known labels | NMI, ARI and purity against the Folha sections; on the funk lyrics, F1 and κ per excerpt × topic pair against the majority of the 3 annotators; complementary, not used in the decision |
-| **Assignment precision** | interpretability: whether the documents belong to the topic they were assigned to | a blind LLM reads the original text of a stratified sample of documents with a topic, without those labeled by the LLM, and answers belongs (1), partially (0.5) or does not (0); in the design cycle, the judges of the pipeline use it to choose the NLP variants (§8.2); with H3, a third LLM, not used in the pipeline, measures it for the hybrid and for the reference method (§8.4) |
+| **Assignment precision** | whether the documents belong to the topic they were assigned to | a blind LLM reads the original text of a stratified sample of documents with a topic, without those labeled by the LLM, and answers belongs (1), partially (0.5) or does not (0); in the design cycle, the judges of the pipeline use it to choose the NLP variants (§8.2) |
 | **Leave-one-out agreement** | whether the representation separates the topics as the LLM labeled them | share of LLM-labeled documents closest to the centroid of their own topic, recomputed without them; used only for variant (c) (§8.2) |
 | **Qualitative inspection** | keywords and representative documents | done by one author |
 
@@ -447,7 +445,7 @@ The Welch interval goes in the same row and only says by how much:
 1. On each corpus, the reference is the method with the highest mean NPMI among the six, with its runs from H1 and H2 (10 seeds, or 5 runs for TopicGPT, CPS and LLMusic). The same reference is used for the three metrics.
 2. The hybrid, in the configuration chosen in §8.2, is run with seeds 1 to 10, without researcher intervention.
 3. For NPMI, TD and coverage, Welch is computed as in B2, but one-sided, with $d$ = hybrid − best and the lower bound $L = d - t_{0.95,\nu} \cdot SE$.
-4. On that corpus, the hybrid is not inferior if $L > -0.01$ for NPMI and $L > -0.05$ for TD and for coverage. H3 is accepted if the three conditions hold on both corpora. The test is performed only once.
+4. On that corpus, the hybrid is not inferior if $L > -s_{best}$ for NPMI, TD and coverage, where $s_{best}$ is the standard deviation of the reference across its runs on that corpus. H3 is accepted if the three conditions hold on both corpora. The test is performed only once.
 
 ```mermaid
 flowchart TD
@@ -479,7 +477,7 @@ design of the artifact and to set the reference it must match:
 
 - **Idea:** an LLM-based pipeline, built as a skill for Claude Code, in which the LLM proposes topics and anchor documents, the documents are placed by cosine similarity to the centroids of the labeled ones, and blind judges from a second LLM review the topics. Where traditional NLP components add value (selecting what the LLM reads, reducing the text, representing the documents) is a **hypothesis to be tested**, one component at a time (§8.2). The researcher approves at the checkpoints.
 - **Evaluation, with the same protocol:** on each corpus, the hybrid in its best configuration (§8.2) is run with seeds 1 to 10, without researcher intervention, and compared with the method with the highest mean NPMI among the six (§8.4).
-- **H3 is accepted** when the one-sided 95% **Welch** lower bounds of the mean differences to the method with the highest mean NPMI lie **above −0.01 for NPMI and above −0.05 for TD and coverage**. This is a non-inferiority test on three metrics.
+- **H3 is accepted** when the one-sided 95% **Welch** lower bounds of the mean differences to the method with the highest mean NPMI lie **above minus one standard deviation of that method across its runs, for NPMI, TD and coverage**. This is a non-inferiority test on three metrics.
 - **Then, in use:** at least two case studies with social science researchers (§8.6). The benchmark on the two corpora (H3) is the synthetic evaluation; the case studies are the naturalistic one.
 
 ### 8.1 The three DSR cycles
@@ -611,22 +609,22 @@ The adjustments belong to stage 3. The H3 test is not repeated: if the hybrid do
 2. **Runs.** The hybrid, in the configuration chosen in §8.2, is run with seeds 1 to 10, without researcher intervention.
 3. **Difference**, for NPMI, TD and coverage: $d = \bar{x}_{hybrid} - \bar{x}_{best}$, with SE and $\nu$ as in §7.1.
 4. **One-sided 95% lower bound:** $L = d - t_{0.95,\nu}\, SE$: `scipy.stats.ttest_ind(h, b, equal_var=False, alternative='greater').confidence_interval(0.95).low`.
-5. **Decision:** H3 is accepted on a corpus if $L > -0.01$ for NPMI and $L > -0.05$ for TD and for coverage. The three conditions must hold on both corpora. The test is performed only once.
+5. **Decision:** H3 is accepted on a corpus if $L > -s_{best}$ for NPMI, TD and coverage, where $s_{best}$ is the standard deviation of the reference across its runs on that corpus. The three conditions must hold on both corpora. The test is performed only once.
 
-Because the three conditions must hold together, no correction for multiple tests is needed. If a metric does not vary across the runs of either side, $SE = 0$ and $L = d$. When the reference covers every document, as LDA does, the hybrid must leave fewer than 5% of them without a topic. Assignment precision, the measure of interpretability, is measured by a third LLM, not used in the pipeline, for the hybrid and for the reference, and is reported alongside; the topic labels, which NPMI ignores, are assessed by the researchers in the case studies (§8.6).
+Because the three conditions must hold together, no correction for multiple tests is needed. If a metric does not vary across the runs of either side, $SE = 0$ and $L = d$. When the reference covers every document, as LDA does, the hybrid must leave fewer than 5% of them without a topic. The topic labels, which NPMI ignores, are assessed by the researchers in the case studies (§8.6).
 
 **What a seed changes.** Each seed draws a new random sample and repeats the whole pipeline: topic proposal, labeling, centroids and blind judges. The variation across seeds therefore includes that of the LLM.
 
-**Margins.** The margins (−0.01 for NPMI, −0.05 for TD and coverage) are an operational choice, fixed before the runs; they are not taken from the literature.
+**Margins.** Each margin is one standard deviation of the reference across its runs on that corpus, for each metric. The rule is fixed before the runs, and the values come from the runs of H1 and H2, before the hybrid is tested. A hybrid that falls below the reference by less than the reference's own variation between seeds is indistinguishable from running the reference again. When the reference covers every document, the standard deviation of its coverage is zero, and the 5% rule above applies.
 
-**Power.** In a simulation with equal means and an assumed standard deviation of 0.01 on both sides, the NPMI condition is met on a corpus in about 69% of the cases against a reference with 10 seeds, and in 51% against one with 5 runs; with 0.005, in more than 99% and in 95%. Not meeting the criterion therefore does not show that the hybrid is inferior.
+**Power.** Because the margin scales with the reference's standard deviation, the pass rate does not depend on the scale of the metric. In a simulation with equal means and equal standard deviations on both sides, the condition is met on a corpus in about 69% of the cases against a reference with 10 seeds, and in 51% against one with 5 runs; a hybrid that varies more than the reference passes less often. Not meeting the criterion therefore does not show that the hybrid is inferior.
 
 ```mermaid
 flowchart LR
     S1["Best of the six methods<br/>highest mean NPMI on the corpus<br/>(its runs from H1 and H2)"] --> R["Run the hybrid<br/>seeds 1 to 10<br/>no researcher intervention"]
     R --> D["NPMI, TD and coverage:<br/>d = mean(hybrid) − mean(best)<br/>Welch SE and ν"]
     D --> L["L = d − t(0.95, ν)·SE"]
-    L --> Q{"L > −0.01 for NPMI and<br/>L > −0.05 for TD and coverage,<br/>on this corpus?"}
+    L --> Q{"L > −s_best for NPMI,<br/>TD and coverage,<br/>on this corpus?"}
     Q -->|yes| OK["Not inferior on this corpus<br/>(H3 needs both corpora)"]
     Q -->|no| NO["H3 not accepted on that corpus"]
 ```
@@ -808,13 +806,13 @@ locally; the LLM of TopicGPT, CPS, LLMusic and the hybrid of this work runs on O
 | Internal | number of processes and document order change the BoW models | fix and record both in every run |
 | Internal | the LLM of TopicGPT, CPS and LLMusic is not the one of the original studies, and the condensation step of LLMusic is implemented from its published configuration | the three and the hybrid of this work use the same LLM, so the difference among them comes from the pipeline; substitutions declared |
 | Internal | LLMusic was designed for short excerpts and is multilabel, while the other methods assign one topic per document or a dominant one | declared; its coverage counts the documents with at least one score ≥ 3, and its result on long text is read with this caveat |
-| Internal | LDA and NMF are selected by the highest NPMI, and BERTopic by a front that includes it, while TopicGPT, CPS and LLMusic have no search; since NPMI also decides the comparison, this may favor the BoW models, which helps H2 and makes H1 harder to accept | declared; TD, coverage and C_v are reported alongside |
+| Internal | LDA and NMF are selected by NPMI × TD, and BERTopic by a front of NPMI, TD and coverage, while TopicGPT, CPS and LLMusic have no search; since NPMI also decides the comparison, this may favor the three searched models over the prompt-based ones | declared; TD, coverage and C_v are reported alongside |
 | Internal | LDA, NMF and BERTopic run locally and the LLM runs in the cloud, so the time of the prompt-based methods also depends on the load of the service | calls and tokens are reported with the time |
 | Internal | the labeled neighbors added to small topics and the judge items were chosen in the Qwen3 geometry, which favors it over variant (c) | declared; the criteria are fixed before the runs |
 | Internal / external | the variants are chosen on the same corpora where H3 is tested | the criterion is fixed before the runs and the chosen configuration goes once to the H3 test |
 | Construct | automatic metrics are not equivalent to human judgment | qualitative inspection and keywords published alongside the metrics |
 | Construct | NPMI is computed on the lemmas that TF-IDF and LSA also use, which may favor the variants built on them | the variants are chosen by blind-judge precision on the original text and, for (c), also by leave-one-out agreement; NPMI across representations is only reported |
-| Construct | assignment precision, the measure of interpretability in H3, comes from an LLM and not from people | it is measured by a third LLM, blind and not used in the pipeline, so the judges that shape the topics do not evaluate them, and planted controls measure its accuracy; in the case studies, the researchers judge the topics |
+| Construct | assignment precision, used to choose the NLP variants, comes from an LLM and not from people | the judges are blind, and planted controls measure their accuracy; in the case studies, the researchers judge the topics |
 | External | one corpus per text length, none of intermediate length, and the two corpora also differ in genre and register | stated as a limitation; the protocol allows repeating it on other corpora |
 | External | the LLMusic and CPS repositories have no license, and the funk lyrics are copyrighted | no excerpt is published; only counts, topics and metrics |
 

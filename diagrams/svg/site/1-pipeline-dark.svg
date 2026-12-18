@@ -31,10 +31,10 @@
 <path d="M435,155 L480,155 L480,90 L523,90" fill="none" stroke="#8b919a" stroke-width="1.5" class="flow" marker-end="url(#seta)"/>
 <path d="M435,155 L480,155 L480,215 L523,215" fill="none" stroke="#8b919a" stroke-width="1.5" class="flow" marker-end="url(#seta)"/>
 <polygon points="975,70 1105,155 975,240 845,155" fill="#0a0a0b" stroke="#e8c46b" stroke-width="1.5"/>
-<text x="975.0" y="127.7" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#f5f5f5" font-weight="600">Lexicographic selection</text>
-<text x="975.0" y="145.9" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#f5f5f5">1st highest NPMI</text>
-<text x="975.0" y="164.1" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#f5f5f5">2nd highest TD</text>
-<text x="975.0" y="182.3" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#f5f5f5">3rd lowest K</text>
+<text x="975.0" y="127.7" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#f5f5f5" font-weight="600">Selection by topic quality</text>
+<text x="975.0" y="145.9" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#f5f5f5">highest NPMI × TD</text>
+<text x="975.0" y="164.1" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#f5f5f5">tie: lowest K</text>
+<text x="975.0" y="182.3" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#f5f5f5">(Dieng et al., 2020)</text>
 <path d="M755,90 L800,90 L800,155 L843,155" fill="none" stroke="#8b919a" stroke-width="1.5" class="flow" marker-end="url(#seta)"/>
 <path d="M755,215 L800,215 L800,155 L843,155" fill="none" stroke="#8b919a" stroke-width="1.5" class="flow" marker-end="url(#seta)"/>
 <rect x="1235" y="115" width="250" height="80" fill="#0a0a0b" stroke="#8db0fe" stroke-width="1.5"/>
